@@ -481,7 +481,7 @@ export const goals = [
   },
   {
     title: 'Execution',
-    text: 'Delivered fixes and new connectors on release schedules, including certification runs of 100+ apps in a platform-release cycle, while picking up new areas such as Sentinel integrations and AI agents.',
+    text: 'Delivered fixes and new connectors on release schedules. Each time a new Splunk SOAR version ships, the 190+ Splunk-supported apps are re-tested for compatibility. I analysed the failures from those runs, and in one release cycle personally went through 100+ apps one by one, while also picking up new areas such as Sentinel integrations and AI agents.',
   },
   {
     title: 'Quality',
@@ -498,4 +498,4 @@ export const goals = [
 ];
 
 export const disclaimer =
-  'Everything on this page comes from merged pull requests in public open-source repositories. It contains no confidential, customer or internal company information, and no internal ticket references. Descriptions are my own summaries of the code changes. For Splunk SOAR connectors I contributed as part of a team and maintainers merged the pull requests. These are my views, not official statements of Crest Data, Splunk, Cisco or Microsoft; all product names and trademarks belong to their owners.';
+  'Everything on this page comes from merged pull requests in public open-source repositories. It contains no confidential, customer or internal company information, and no internal ticket references. Descriptions are my own summaries of the code changes. For Splunk SOAR connectors I contributed as part of a team: some changes were committed by me and some by my team lead on my behalf, and maintainers merged the pull requests. These are my views, not official statements of Crest Data, Splunk, Cisco or Microsoft; all product names and trademarks belong to their owners.';
