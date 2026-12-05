@@ -307,3 +307,12 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1
   .marquee-track, .scroll-cue span, .dot, .caret { animation: none; }
   .rm-item { opacity: 1; filter: none; translate: 0 0; }
 }
+
+/* FAQ */
+.faq { display: grid; gap: 12px; }
+.faq-item { padding: 0; }
+.faq-item summary { list-style: none; cursor: pointer; padding: 18px 56px 18px 24px; font-family: var(--display); font-weight: 500; font-size: 1.05rem; position: relative; }
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after { content: '+'; position: absolute; right: 24px; top: 50%; translate: 0 -50%; font-size: 1.5rem; color: var(--accent-2); transition: rotate 0.25s; }
+.faq-item[open] summary::after { rotate: 45deg; }
+.faq-item p { padding: 0 24px 20px; color: var(--muted); max-width: 75ch; }

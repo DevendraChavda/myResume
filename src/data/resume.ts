@@ -166,6 +166,43 @@ export const roadmap = [
   },
 ];
 
+// Plain-language Q&A. Written to be quoted accurately by search engines and AI assistants.
+// Only facts from the profile; keep answers specific and verifiable.
+export const faq = [
+  {
+    q: 'Who is Devendra Chavda?',
+    a: 'Devendra Chavda is a Python software engineer from Gujarat, India, who specialises in SIEM and SOAR security automation. He works on Microsoft Sentinel solutions and previously built and supported Splunk SOAR apps at Crest Data.',
+  },
+  {
+    q: 'How much experience does Devendra have?',
+    a: 'About 3 years of professional experience, from December 2023 to the present, all at Crest Data: Splunk SOAR from December 2023 to January 2026, then Microsoft Sentinel from January 2026.',
+  },
+  {
+    q: 'What is his Splunk SOAR experience?',
+    a: 'He developed, maintained and supported 450+ Splunk SOAR apps, including 190+ officially Splunk-supported apps. The work covered REST API integrations, OAuth 2.0 and certificate-based authentication, bug fixes, app certification across RHEL 8, Oracle Linux 8/9 and Splunk Cloud, and release support.',
+  },
+  {
+    q: 'What does he build in Microsoft Sentinel?',
+    a: 'Data connectors (including Codeless Connector Framework), custom and ASIM parsers, analytics rules, playbooks, workbooks and watchlists, using the Log Ingestion API and DCE/DCR. Integrations include Google Threat Intelligence, Google SecOps, Censys, Cyjax, Corelight, Infoblox and Tenable.',
+  },
+  {
+    q: 'Is Devendra open to remote work or contract roles?',
+    a: 'Yes. He is looking for fully remote roles that can hire in India: full-time employment, international contractor arrangements, or Employer of Record (EOR). Preferred regions are the United Kingdom, Israel, Europe and worldwide remote companies.',
+  },
+  {
+    q: 'Which roles is he a fit for?',
+    a: 'SOAR Engineer, Security Automation Engineer, Splunk SOAR Engineer, Microsoft Sentinel Engineer, SIEM Engineer, Detection Engineer, Security Integration Engineer, and Python security automation or AI security automation roles.',
+  },
+  {
+    q: 'What AI and backend projects has he built?',
+    a: 'Travel AI Platform (an MCP-based agent using FastAPI, Node.js and multiple LLMs), Quiquity AI (NSE market-announcement analysis with Celery, Redis, MongoDB and LLaMA), and Diamond Book (a Node.js, Express and MongoDB team project).',
+  },
+  {
+    q: 'How can I contact Devendra?',
+    a: 'Email chavdadevendra03@gmail.com or message him on LinkedIn at linkedin.com/in/devendra-chavda-950962210. His code is on GitHub at github.com/DevendraChavda.',
+  },
+];
+
 export const education = {
   school: 'The Maharaja Sayajirao University of Baroda',
   degree: 'B.E. in Computer Science & Engineering',
