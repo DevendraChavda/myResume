@@ -1,9 +1,10 @@
 ---
-import '../styles/global.css';
+import Base from '../layouts/Base.astro';
 import {
   profile, links, stats, experience, skillGroups, projects, education,
   roadmap, marquee, rotatingRoles, faq,
 } from '../data/resume';
+import { workByDate, prCount } from '../data/work';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const title = 'Devendra Chavda | Microsoft Sentinel & Splunk SOAR Engineer (Python)';
@@ -29,6 +30,7 @@ const jsonLd = {
       worksFor: { '@type': 'Organization', name: 'Crest Data', url: 'https://www.crestdata.ai/' },
       alumniOf: { '@type': 'CollegeOrUniversity', name: education.school },
       sameAs: [links.linkedin, links.github, links.linktree],
+      award: 'Certificate of Appreciation, Crest Data (December 2025)',
       knowsAbout: [
         'Microsoft Sentinel', 'Splunk SOAR', 'SIEM', 'SOAR', 'Security automation', 'Python',
         'REST API integrations', 'OAuth 2.0', 'Codeless Connector Framework', 'ASIM parsers',
@@ -62,81 +64,14 @@ const jsonLd = {
   ],
 };
 const [first, last] = profile.name.split(' ');
+const featured = workByDate.filter((w) => w.featured).slice(0, 7);
+const fmt = (d: string) => new Date(d + 'T00:00:00Z').toLocaleDateString('en-US', { month: 'short', year: 'numeric', timeZone: 'UTC' });
+const workUrl = `${base}/work/`;
+
 const statusLabel: Record<string, string> = { done: 'Done', now: 'Now', next: 'Next' };
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>{title}</title>
-    <meta name="description" content={description} />
-    <link rel="canonical" href={canonical} />
-    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
-    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
-    <meta name="author" content={profile.name} />
-    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:type" content="profile" />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={ogImage} />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
-    <meta property="og:site_name" content={`${profile.name} · Resume`} />
-    <meta property="profile:first_name" content="Devendra" />
-    <meta property="profile:last_name" content="Chavda" />
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={ogImage} />
-    <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
-    <meta name="theme-color" content="#0b0b14" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
-      rel="stylesheet"
-    />
-    <script is:inline>
-      document.documentElement.classList.add('js');
-      // Failsafe: never leave the page locked if scripts fail
-      setTimeout(function () {
-        if (!document.documentElement.classList.contains('ready')) document.documentElement.classList.add('failsafe');
-      }, 7000);
-    </script>
-    <noscript><style>.js .preloader{display:none} .js body{overflow:auto} .js .reveal{opacity:1!important;translate:none!important} .js .rm-item{opacity:1!important}</style></noscript>
-  </head>
-  <body class="loading">
-    <!-- Preloader: a tiny SIEM-style boot log -->
-    <div class="preloader" aria-hidden="true">
-      <div class="pre-panel top"></div>
-      <div class="pre-panel bottom"></div>
-      <div class="pre-inner">
-        <div class="pre-log" id="pre-log"></div>
-        <div class="pre-count"><span id="pre-num">0</span><small>%</small></div>
-        <div class="pre-bar"><i id="pre-fill"></i></div>
-      </div>
-    </div>
-
-    <div class="progress" aria-hidden="true"><i></i></div>
-    <div class="cursor-dot" aria-hidden="true"></div>
-    <div class="cursor-ring" aria-hidden="true"><span></span></div>
-    <div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
-
-    <header class="nav hero-anim">
-      <a class="brand" href="#top" data-cursor>DC</a>
-      <nav aria-label="Primary">
-        <a href="#experience" data-cursor>Experience</a>
-        <a href="#roadmap" data-cursor>Roadmap</a>
-        <a href="#skills" data-cursor>Skills</a>
-        <a href="#projects" data-cursor>Projects</a>
-        <a href="#contact" data-cursor>Contact</a>
-      </nav>
-    </header>
-
+<Base title={title} description={description} path="" jsonLd={jsonLd} home preloader ogType="profile">
     <!-- HERO -->
     <section id="top" class="hero-full">
       <canvas id="net" aria-hidden="true"></canvas>
@@ -222,6 +157,32 @@ const statusLabel: Record<string, string> = { done: 'Done', now: 'Now', next: 'N
         </section>
       </div>
 
+      <!-- SELECTED WORK -->
+      <section id="work" class="work-preview">
+        <h2 class="section-title reveal">Selected open-source work</h2>
+        <p class="section-sub reveal">
+          Merged pull requests in public repositories, newest first. Every item links to the real PR.
+        </p>
+        <div class="wp-grid">
+          {featured.map((w) => (
+            <article class="card wp-card reveal" data-tilt>
+              <div class="wp-meta">
+                <span class="wp-date">{fmt(w.date)}</span>
+                <span class={`wp-tag ${w.platform}`}>{w.platform === 'sentinel' ? 'Sentinel' : 'Splunk SOAR'}</span>
+              </div>
+              <h3>{w.title}</h3>
+              <p class="wp-prod">{w.product}</p>
+              <a class="link" href={w.prs[0].url} target="_blank" rel="noopener" data-cursor>{w.prs[0].label} on GitHub ↗</a>
+            </article>
+          ))}
+          <a class="card wp-card wp-all reveal" href={workUrl} data-tilt data-cursor>
+            <span class="wp-count">{prCount}</span>
+            <span class="wp-all-text">merged pull requests across Microsoft Sentinel and Splunk SOAR</span>
+            <span class="btn primary">See the full timeline →</span>
+          </a>
+        </div>
+      </section>
+
       <!-- ROADMAP -->
       <section id="roadmap" class="roadmap">
         <h2 class="section-title reveal">Roadmap</h2>
@@ -293,6 +254,26 @@ const statusLabel: Record<string, string> = { done: 'Done', now: 'Now', next: 'N
           </div>
         </section>
 
+        <!-- Recognition -->
+        <section class="card span-12 recog reveal">
+          <div class="recog-text">
+            <h2>Recognition</h2>
+            <p class="recog-title">Certificate of Appreciation · Crest Data · December 2025</p>
+            <p class="lead">
+              Awarded for consistent ownership and technical proficiency, handling multiple priorities without compromising quality,
+              and delivering complex technical solutions independently.
+            </p>
+            <button type="button" class="btn" data-open-dialog="cert-dialog" data-cursor>View certificate</button>
+          </div>
+          <button type="button" class="recog-thumb" data-open-dialog="cert-dialog" data-cursor aria-label="Open certificate">
+            <img src={`${base}/certificate-of-appreciation.jpg`} alt="Crest Data Certificate of Appreciation awarded to Devendra Chavda, December 2025" width="1100" height="1555" loading="lazy" />
+          </button>
+        </section>
+        <dialog id="cert-dialog" class="cert-dialog" aria-label="Certificate of Appreciation">
+          <form method="dialog"><button class="cert-close" aria-label="Close">×</button></form>
+          <img src={`${base}/certificate-of-appreciation.jpg`} alt="Certificate of Appreciation, Crest Data, Devendra Chavda" loading="lazy" />
+        </dialog>
+
         <!-- Education -->
         <section class="card span-12 edu reveal">
           <h2>Education</h2>
@@ -319,10 +300,4 @@ const statusLabel: Record<string, string> = { done: 'Done', now: 'Now', next: 'N
       </div>
     </main>
 
-    <footer>© {new Date().getFullYear()} {profile.name}</footer>
-
-    <script>
-      import '../scripts/main.ts';
-    </script>
-  </body>
-</html>
+</Base>

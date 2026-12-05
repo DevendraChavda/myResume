@@ -47,7 +47,7 @@ function splitWords(el: HTMLElement) {
 }
 
 const nameChars = $$('[data-split="chars"]').flatMap((el) => splitChars(el));
-gsap.set(nameChars, { yPercent: 120, rotate: 6 });
+if (nameChars.length) gsap.set(nameChars, { yPercent: 120, rotate: 6 });
 gsap.set('.hero-anim', { y: 20, opacity: 0 });
 
 /* ------------------------------------------------------------------ */
@@ -115,8 +115,8 @@ function startRoleRotation() {
 /* ------------------------------------------------------------------ */
 function heroIntro() {
   const tl = gsap.timeline({ defaults: { ease: 'power4.out' } });
-  tl.to(nameChars, { yPercent: 0, rotate: 0, duration: 1.15, stagger: 0.045 }, 0)
-    .to('.hero-anim', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 }, 0.35);
+  if (nameChars.length) tl.to(nameChars, { yPercent: 0, rotate: 0, duration: 1.15, stagger: 0.045 }, 0);
+  tl.to('.hero-anim', { opacity: 1, y: 0, duration: 0.9, stagger: 0.12 }, nameChars.length ? 0.35 : 0);
   return tl;
 }
 
@@ -388,7 +388,21 @@ function network() {
 }
 
 /* ------------------------------------------------------------------ */
+/* Certificate lightbox (native <dialog>) */
+function dialogs() {
+  $$<HTMLButtonElement>('[data-open-dialog]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const d = document.getElementById(btn.dataset.openDialog || '') as HTMLDialogElement | null;
+      if (d && typeof d.showModal === 'function') d.showModal();
+    });
+  });
+  $$<HTMLDialogElement>('dialog').forEach((d) => {
+    d.addEventListener('click', (e) => { if (e.target === d) d.close(); });
+  });
+}
+
 scrollFx();
 pointerFx();
 network();
+dialogs();
 runPreloader();

@@ -6,6 +6,7 @@ Resume site of **Devendra Chavda**, a Python SIEM & SOAR automation engineer (Mi
 
 - 3+ years in security automation; 450+ Splunk SOAR apps built and supported (190+ officially supported)
 - Microsoft Sentinel: connectors (CCF), ASIM parsers, analytics rules, playbooks, workbooks
+- Open-source work: 53 merged PRs across Microsoft Sentinel and Splunk SOAR, listed by date at https://devendrachavda.github.io/myResume/work/
 - Projects: Travel AI Platform (MCP), Quiquity AI, Diamond Book
 - Contact: [LinkedIn](https://www.linkedin.com/in/devendra-chavda-950962210/) · [GitHub](https://github.com/DevendraChavda)
 

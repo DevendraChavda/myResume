@@ -1,0 +1,103 @@
+---
+import '../styles/global.css';
+import { profile } from '../data/resume';
+
+interface Props {
+  title: string;
+  description: string;
+  path?: string; // '' for home, 'work/' for the work page
+  jsonLd?: unknown;
+  home?: boolean;
+  preloader?: boolean;
+  ogType?: string;
+}
+
+const { title, description, path = '', jsonLd, home = false, preloader = false, ogType = 'website' } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const root = `${Astro.site}${base.replace(/^\//, '')}/`;
+const canonical = `${root}${path}`;
+const ogImage = `${root}og-image.png`;
+const prefix = home ? '' : `${base}/`;
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large" />
+    <meta name="author" content={profile.name} />
+    <link rel="sitemap" href={`${base}/sitemap-index.xml`} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:type" content={ogType} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={`${profile.name}, ${profile.role}`} />
+    <meta property="og:site_name" content={`${profile.name} · Resume`} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={ogImage} />
+    {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    <meta name="theme-color" content="#0b0b14" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@500;700&display=swap"
+      rel="stylesheet"
+    />
+    <script is:inline>
+      document.documentElement.classList.add('js');
+      // Failsafe: never leave the page locked if scripts fail
+      setTimeout(function () {
+        if (!document.documentElement.classList.contains('ready')) document.documentElement.classList.add('failsafe');
+      }, 7000);
+    </script>
+    <noscript><style>.js .preloader{display:none} .js body{overflow:auto} .js .reveal{opacity:1!important;translate:none!important} .js .rm-item{opacity:1!important}</style></noscript>
+  </head>
+  <body class={preloader ? 'loading' : ''}>
+    {preloader && (
+      <div class="preloader" aria-hidden="true">
+        <div class="pre-panel top"></div>
+        <div class="pre-panel bottom"></div>
+        <div class="pre-inner">
+          <div class="pre-log" id="pre-log"></div>
+          <div class="pre-count"><span id="pre-num">0</span><small>%</small></div>
+          <div class="pre-bar"><i id="pre-fill"></i></div>
+        </div>
+      </div>
+    )}
+
+    <div class="progress" aria-hidden="true"><i></i></div>
+    <div class="cursor-dot" aria-hidden="true"></div>
+    <div class="cursor-ring" aria-hidden="true"><span></span></div>
+    <div class="bg" aria-hidden="true"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+    <header class="nav hero-anim">
+      <a class="brand" href={home ? '#top' : `${base}/`} data-cursor>DC</a>
+      <nav aria-label="Primary">
+        <a class="n-exp" href={`${prefix}#experience`} data-cursor>Experience</a>
+        <a href={`${base}/work/`} data-cursor aria-current={path === 'work/' ? 'page' : undefined}>Work</a>
+        <a href={`${prefix}#roadmap`} data-cursor>Roadmap</a>
+        <a class="n-skills" href={`${prefix}#skills`} data-cursor>Skills</a>
+        <a class="n-projects" href={`${prefix}#projects`} data-cursor>Projects</a>
+        <a href={`${prefix}#contact`} data-cursor>Contact</a>
+      </nav>
+    </header>
+
+    <slot />
+
+    <footer>© {new Date().getFullYear()} {profile.name}</footer>
+
+    <script>
+      import '../scripts/main.ts';
+    </script>
+  </body>
+</html>

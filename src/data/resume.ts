@@ -198,6 +198,10 @@ export const faq = [
     a: 'Travel AI Platform (an MCP-based agent using FastAPI, Node.js and multiple LLMs), Quiquity AI (NSE market-announcement analysis with Celery, Redis, MongoDB and LLaMA), and Diamond Book (a Node.js, Express and MongoDB team project).',
   },
   {
+    q: 'Where can I see Devendra’s actual code contributions?',
+    a: 'On the open-source work page of this site, which lists merged pull requests by date with links to each one on GitHub: Microsoft Sentinel solutions in the Azure-Sentinel repository and Splunk SOAR connectors in the splunk-soar-connectors organisation.',
+  },
+  {
     q: 'How can I contact Devendra?',
     a: 'Email chavdadevendra03@gmail.com or message him on LinkedIn at linkedin.com/in/devendra-chavda-950962210. His code is on GitHub at github.com/DevendraChavda.',
   },
