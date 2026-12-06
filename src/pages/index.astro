@@ -236,6 +236,7 @@ const statusLabel: Record<string, string> = { done: 'Done', now: 'Now', next: 'N
                 {p.href && (
                   <a class="link" href={p.href} target="_blank" rel="noopener" data-cursor>View source →</a>
                 )}
+                {p.note && <p class="proj-note">{p.note}</p>}
               </article>
             ))}
           </div>

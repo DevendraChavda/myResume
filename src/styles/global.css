@@ -422,3 +422,5 @@ footer { text-align: center; color: var(--muted); font-size: 0.85rem; padding: 1
   .work-preview, .work-page { padding-left: 14px; padding-right: 14px; }
   .wk-card { padding: 18px; }
 }
+
+.proj-note { margin-top: auto; padding-top: 6px; font-size: 0.8rem; color: var(--muted); font-style: italic; }

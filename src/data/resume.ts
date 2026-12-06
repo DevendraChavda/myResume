@@ -33,7 +33,7 @@ export const experience = [
       'Google Threat Intelligence integrations: data connectors, ASIM parsers, analytics rules and a CCF-based vulnerability connector.',
       'Google SecOps solution for Sentinel: connector, parser and analytics rules; investigated CCF streaming limits and an Azure Function App alternative; solved OAuth invalid_grant, pagination and checkpoint issues.',
       'Censys playbook (rescan workflow with Azure Key Vault) and workbook; Cyjax, Corelight, Infoblox and Tenable solutions using the Log Ingestion API and DCE/DCR.',
-      'Use AI-assisted development and reusable Claude skills for requirement analysis, debugging, pipeline errors and PR review.',
+      'Use AI-assisted development and reusable Claude skills for requirement analysis, debugging, pipeline errors and PR review. Part of the team behind an internal AI agent that generates and deploys validated Sentinel content.',
     ],
   },
   {
@@ -78,6 +78,22 @@ export const skillGroups = [
 
 export const projects = [
   {
+    name: 'Sentinel Component Builder',
+    tag: 'Team project at Crest Data · AI agent',
+    description:
+      'A chat-driven AI agent that generates Microsoft Sentinel content (design documents, KQL parsers, analytic rules, workbooks and codeless connectors) and deploys it to a live workspace. Every artifact must pass live KQL execution and a lint of the team checklist, and nothing is written to Azure without an explicit confirmation. My part: technical design document generation, parser rule tuning, session handling in the agent, and workbook and deploy fixes.',
+    stack: ['Python', 'FastAPI', 'n8n', 'Claude', 'KQL', 'PostgreSQL', 'Docker'],
+    note: 'Company project: source code and architecture are private.',
+  },
+  {
+    name: 'Switchboard: MCP tool router',
+    tag: 'Team project · Crest Data AI Hackathon',
+    description:
+      'A routing layer that sits in front of an AI agent so it sees only two tools, find_tools and invoke, instead of every tool schema in the prompt. Retrieval combines dense and sparse search, a relevance gate and an LLM judge that removes duplicates, orders steps and asks clarifying questions. The team measured about 88% accuracy on a 70-query benchmark against a 21% keyword baseline, and over 99% fewer input tokens per call.',
+    stack: ['MCP', 'Python', 'FastAPI', 'LangGraph', 'Vector search', 'PostgreSQL', 'Docker'],
+    note: 'Company hackathon project: source code and architecture are private.',
+  },
+  {
     name: 'Travel AI Platform',
     tag: 'MCP · LLM agents',
     description:
@@ -93,9 +109,9 @@ export const projects = [
   },
   {
     name: 'Diamond Book',
-    tag: 'Team project · Open source',
+    tag: 'College project · Team',
     description:
-      'Full-stack app for employee records by diamond type with salary calculation from polished diamonds. Backend developer on the team: MVC structure, routes, controllers, CRUD and Passport authentication.',
+      'My first project, built with a team while I was a student at MSU Baroda. A full-stack app for employee records by diamond type with salary calculation from polished diamonds. I worked on the backend: MVC structure, routes, controllers, CRUD and Passport authentication.',
     stack: ['Node.js', 'Express', 'MongoDB', 'Passport'],
     href: 'https://github.com/diamond-book/main',
   },
@@ -195,7 +211,7 @@ export const faq = [
   },
   {
     q: 'What AI and backend projects has he built?',
-    a: 'Travel AI Platform (an MCP-based agent using FastAPI, Node.js and multiple LLMs), Quiquity AI (NSE market-announcement analysis with Celery, Redis, MongoDB and LLaMA), and Diamond Book (a Node.js, Express and MongoDB team project).',
+    a: 'At Crest Data, as part of teams: Sentinel Component Builder (an AI agent that generates and deploys validated Microsoft Sentinel content) and Switchboard (an MCP tool router built at an internal AI hackathon, about 88% accuracy on a 70-query benchmark). Personal projects: Travel AI Platform (an MCP-based agent using FastAPI, Node.js and multiple LLMs) and Quiquity AI (NSE market-announcement analysis with Celery, Redis, MongoDB and LLaMA). From college: Diamond Book, his first project, a Node.js, Express and MongoDB team project. The company projects are private, so their source code is not published.',
   },
   {
     q: 'Where can I see Devendra’s actual code contributions?',
